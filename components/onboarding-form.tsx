@@ -177,7 +177,7 @@ export function OnboardingForm() {
           <div className="text-center">
             <CheckCircle className="mx-auto h-12 w-12 text-green-500 mb-4" />
             <h2 className="text-xl font-semibold mb-2">Welcome aboard!</h2>
-            <p className="text-muted-foreground">
+            <p data-testid="profileCreated" className="text-muted-foreground">
               Your profile has been created successfully. You can now start using the platform.
             </p>
           </div>
@@ -204,7 +204,7 @@ export function OnboardingForm() {
                 className={errors.firstName ? "border-destructive" : ""}
                 placeholder="Enter your first name"
               />
-              {errors.firstName && <p className="text-sm text-destructive">{errors.firstName}</p>}
+              {errors.firstName && <p data-testid="firstNameError" className="text-sm text-destructive">{errors.firstName}</p>}
             </div>
 
             <div className="space-y-2">
@@ -217,7 +217,7 @@ export function OnboardingForm() {
                 className={errors.lastName ? "border-destructive" : ""}
                 placeholder="Enter your last name"
               />
-              {errors.lastName && <p className="text-sm text-destructive">{errors.lastName}</p>}
+              {errors.lastName && <p data-testid="lastNameError" className="text-sm text-destructive">{errors.lastName}</p>}
             </div>
           </div>
 
@@ -231,7 +231,7 @@ export function OnboardingForm() {
               className={errors.email ? "border-destructive" : ""}
               placeholder="Enter your email address"
             />
-            {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
+            {errors.email && <p data-testid="emailError" className="text-sm text-destructive">{errors.email}</p>}
           </div>
 
           <div className="space-y-2">
@@ -245,7 +245,7 @@ export function OnboardingForm() {
               placeholder="+61 4XX XXX XXX or 04XX XXX XXX"
             />
             <p className="text-xs text-muted-foreground">Format: +61 4XX XXX XXX or 04XX XXX XXX</p>
-            {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
+            {errors.phone && <p data-testid="phoneError" className="text-sm text-destructive">{errors.phone}</p>}
           </div>
 
           <div className="space-y-2">
@@ -262,7 +262,7 @@ export function OnboardingForm() {
                 ))}
               </SelectContent>
             </Select>
-            {errors.location && <p className="text-sm text-destructive">{errors.location}</p>}
+            {errors.location && <p data-testid="locationError" className="text-sm text-destructive">{errors.location}</p>}
           </div>
 
           <div className="space-y-2">
@@ -279,7 +279,7 @@ export function OnboardingForm() {
                 ))}
               </SelectContent>
             </Select>
-            {errors.gender && <p className="text-sm text-destructive">{errors.gender}</p>}
+            {errors.gender && <p data-testid="genderError" className="text-sm text-destructive">{errors.gender}</p>}
           </div>
 
           <div className="space-y-2">
@@ -291,7 +291,7 @@ export function OnboardingForm() {
               onChange={(e) => handleInputChange("dateOfBirth", e.target.value)}
               className={errors.dateOfBirth ? "border-destructive" : ""}
             />
-            {errors.dateOfBirth && <p className="text-sm text-destructive">{errors.dateOfBirth}</p>}
+            {errors.dateOfBirth && <p data-testid="dobError" className="text-sm text-destructive">{errors.dateOfBirth}</p>}
           </div>
 
           <div className="space-y-2">
@@ -304,7 +304,7 @@ export function OnboardingForm() {
               className={errors.company ? "border-destructive" : ""}
               placeholder="Enter your company name"
             />
-            {errors.company && <p className="text-sm text-destructive">{errors.company}</p>}
+            {errors.company && <p data-testid="companyError" className="text-sm text-destructive">{errors.company}</p>}
           </div>
 
           <Button type="submit" className="w-full" disabled={isSubmitting}>
